@@ -3,7 +3,7 @@
 [`default.json`](default.json) holds the [Renovate](https://docs.renovatebot.com/) policy that all ByoOrg repositories share:
 
 - Uses Renovate's recommended defaults (`config:recommended`).
-- Automerges minor, patch, and digest updates once the checks pass. Major updates need a manual merge.
+- Automerges minor, patch, digest, and pin updates once the checks pass. All other update types, such as major updates, need a manual merge unless a repository overrides this.
 - Lets Renovate merge instead of GitHub, because Renovate also waits for checks in repositories without required status checks.
 
 ## Usage
