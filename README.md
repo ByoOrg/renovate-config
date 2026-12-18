@@ -8,6 +8,7 @@
 - Rebases PRs only when they conflict, so updates can merge without being tested together.
 - Pins GitHub Actions to commit SHAs.
 - Titles every commit and PR `deps: …`.
+- Labels every PR `dependencies`.
 - Waits 7 days before it updates npm packages. Security fixes skip the wait.
 - Updates the `renovate/renovate` image once a week, early on Monday (UTC).
 

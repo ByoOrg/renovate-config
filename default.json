@@ -9,6 +9,7 @@
     ":semanticCommitTypeAll(deps)"
   ],
   "rebaseWhen": "conflicted",
+  "labels": ["dependencies"],
   "packageRules": [
     {
       "description": "Automerge minor, patch, digest, and pin updates once checks pass",
