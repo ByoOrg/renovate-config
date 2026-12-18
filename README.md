@@ -5,6 +5,7 @@
 - Uses Renovate's recommended defaults (`config:recommended`).
 - Automerges minor, patch, digest, and pin updates once the checks pass. All other update types, such as major updates, need a manual merge unless a repository overrides this.
 - Merges through GitHub's native auto-merge. Renovate merges the PR itself in repositories that do not allow auto-merge.
+- Pins GitHub Actions to commit SHAs.
 
 ## Usage
 

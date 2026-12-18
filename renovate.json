@@ -1,4 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>ByoOrg/renovate-config", "helpers:pinGitHubActionDigests"]
+  "extends": ["local>ByoOrg/renovate-config"]
 }
