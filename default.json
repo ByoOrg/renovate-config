@@ -18,6 +18,12 @@
       "description": "Wait 7 days before updating npm packages, so compromised releases can be caught first",
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Run the shared validation workflow from main instead of pinning it, so its changes need no PR in every repository",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["ByoOrg/renovate-config"],
+      "enabled": false
     }
   ]
 }

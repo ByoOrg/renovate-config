@@ -1,0 +1,33 @@
+name: Validate Renovate config
+
+on:
+  workflow_call:
+    inputs:
+      files:
+        description: Space-separated Renovate config files to validate
+        type: string
+        default: renovate.json
+      runner:
+        description: Runner label. Public repositories must use a GitHub-hosted runner.
+        type: string
+        default: gandalf-light
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate Renovate configuration
+        uses: docker://renovate/renovate:45.43.2@sha256:d07df53b6057cd53919e23d1c20938dd7d0fd35a2c557b9550ea73fafbe00346
+        with:
+          entrypoint: renovate-config-validator
+          args: --strict --no-global ${{ inputs.files }}
