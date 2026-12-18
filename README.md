@@ -4,7 +4,7 @@
 
 - Uses Renovate's recommended defaults (`config:recommended`).
 - Automerges minor, patch, digest, and pin updates once the checks pass. All other update types, such as major updates, need a manual merge unless a repository overrides this.
-- Lets Renovate merge instead of GitHub, because Renovate also waits for checks in repositories without required status checks.
+- Merges through GitHub's native auto-merge. Renovate merges the PR itself in repositories that do not allow auto-merge.
 
 ## Usage
 
@@ -17,7 +17,9 @@ Extend the preset in the repository's `renovate.json`:
 }
 ```
 
-Settings in that file override the preset. Repositories that require status checks on `main` can set `"platformAutomerge": true` to merge through GitHub as soon as the checks pass.
+Settings in that file override the preset.
+
+Require status checks on `main` before enabling **Allow auto-merge** in a repository. Without required checks, GitHub can merge an update before CI finishes.
 
 ## Changes
 
