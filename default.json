@@ -13,6 +13,11 @@
       "description": "Automerge minor, patch, digest, and pin updates once checks pass",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "automerge": true
+    },
+    {
+      "description": "Wait 7 days before updating npm packages, so compromised releases can be caught first",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "7 days"
     }
   ]
 }
