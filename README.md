@@ -24,6 +24,31 @@ Settings in that file override the preset.
 
 Require status checks on `main` before enabling **Allow auto-merge** in a repository. Without required checks, GitHub can merge an update before CI finishes.
 
+## Validation
+
+Validate the repository's `renovate.json` with the shared workflow. Add `.github/workflows/renovate-config.yml`:
+
+```yaml
+name: Renovate config
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  renovate-config:
+    name: Renovate config
+    uses: ByoOrg/renovate-config/.github/workflows/validate-renovate-config.yml@main
+```
+
+The job runs on `gandalf-light`. Public repositories must set `runner: ubuntu-latest` under `with`, because pull requests from forks must not run on self-hosted runners.
+
+Keep `@main`. The preset does not pin this workflow, so every repository uses its current version.
+
 ## Changes
 
 A change on `main` applies to every repository on its next Renovate run. CI validates the config on each pull request.

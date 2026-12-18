@@ -29,8 +29,10 @@ jobs:
         with:
           args: -color
 
-      - name: Validate Renovate configuration
-        uses: docker://renovate/renovate:45.43.2@sha256:d07df53b6057cd53919e23d1c20938dd7d0fd35a2c557b9550ea73fafbe00346
-        with:
-          entrypoint: renovate-config-validator
-          args: --strict --no-global default.json renovate.json
+  renovate-config:
+    name: Renovate config
+    uses: ./.github/workflows/validate-renovate-config.yml
+    with:
+      files: default.json renovate.json
+      # Public repositories must not run pull request code on self-hosted runners.
+      runner: ubuntu-latest
