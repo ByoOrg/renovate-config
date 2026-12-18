@@ -25,6 +25,12 @@
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["ByoOrg/renovate-config"],
       "enabled": false
+    },
+    {
+      "description": "Update the frequently released Renovate image once a week",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["renovate/renovate"],
+      "extends": ["schedule:weekly"]
     }
   ]
 }
