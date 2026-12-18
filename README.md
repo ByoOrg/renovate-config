@@ -5,6 +5,7 @@
 - Uses Renovate's recommended defaults (`config:recommended`).
 - Automerges minor, patch, digest, and pin updates once the checks pass. All other update types, such as major updates, need a manual merge unless a repository overrides this.
 - Merges through GitHub's native auto-merge. Renovate merges the PR itself in repositories that do not allow auto-merge.
+- Rebases PRs only when they conflict, so updates can merge without being tested together.
 - Pins GitHub Actions to commit SHAs.
 - Titles every commit and PR `deps: …`.
 - Waits 7 days before it updates npm packages. Security fixes skip the wait.
