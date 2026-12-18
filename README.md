@@ -7,6 +7,7 @@
 - Merges through GitHub's native auto-merge. Renovate merges the PR itself in repositories that do not allow auto-merge.
 - Pins GitHub Actions to commit SHAs.
 - Titles every commit and PR `deps: …`.
+- Waits 7 days before it updates npm packages. Security fixes skip the wait.
 
 ## Usage
 
