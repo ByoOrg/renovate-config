@@ -9,6 +9,7 @@
 - Pins GitHub Actions to commit SHAs.
 - Titles every commit and PR `deps: …`.
 - Waits 7 days before it updates npm packages. Security fixes skip the wait.
+- Updates the `renovate/renovate` image once a week, early on Monday (UTC).
 
 ## Usage
 
