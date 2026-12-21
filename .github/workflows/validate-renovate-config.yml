@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Validate Renovate configuration
-        uses: docker://renovate/renovate:45.43.2@sha256:d07df53b6057cd53919e23d1c20938dd7d0fd35a2c557b9550ea73fafbe00346
+        uses: docker://renovate/renovate:45.44.5@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51
         with:
           entrypoint: renovate-config-validator
           args: --strict --no-global ${{ inputs.files }}
