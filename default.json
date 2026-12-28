@@ -8,6 +8,9 @@
     ":semanticCommitScopeDisabled",
     ":semanticCommitTypeAll(deps)"
   ],
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "rebaseWhen": "conflicted",
   "labels": ["dependencies"],
   "packageRules": [
